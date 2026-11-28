@@ -2,7 +2,7 @@
 
 A chicken is loose. Fence it in before it flies the coop.
 
-**Play it:** https://cgalvaro.github.io/Fowl_Play/
+**Play it:** https://cgalvaro.github.io/fowl-play/
 
 Fowl Play is a daily deduction puzzle on a hex meadow. Each turn you drop one fence and the chicken hops toward the flowery edge. Every weekday brings a different runaway with a **secret rule**: watch her hesitate, work out how she thinks, and trap her before she escapes. It's a picture-book farm diorama with chunky props, a living sky and sound synthesised in the browser.
 

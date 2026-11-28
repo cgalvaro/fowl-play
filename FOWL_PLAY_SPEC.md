@@ -174,7 +174,7 @@ Every rule follows the same frame.
 Fowl Play #28 · Dottie
 🥚 Golden · 6 fences (par 8) 🪶
 🟫🟫🟫🟫🟫🟨🐔🪺
-cgalvaro.github.io/Fowl_Play
+cgalvaro.github.io/fowl-play
 ```
 
 - Use one 🟫 per placed fence and one 🟨 per undo.
@@ -255,7 +255,7 @@ cgalvaro.github.io/Fowl_Play
 ### 8.2 Layout and module ownership
 
 ```
-Fowl_Play/  (repo root)
+fowl-play/  (repo root)
   index.html
   src/
     engine/      PURE TS, no DOM. Rules, chickens, BFS, game state, solver, generator, seed, rules text, ribbons, replay.

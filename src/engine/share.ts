@@ -5,7 +5,7 @@ import { eggFor, fenceCount } from './game';
 
 const EGG_WORD = { golden: 'Golden', brown: 'Brown', white: 'White', cracked: 'Cracked' } as const;
 
-export const SHARE_URL = 'cgalvaro.github.io/Fowl_Play';
+export const SHARE_URL = 'cgalvaro.github.io/fowl-play';
 
 export function shareText(o: { puzzle: Puzzle; state: GameState; calledRight: boolean; duelName?: string }): string {
   const { puzzle, state, calledRight, duelName } = o;

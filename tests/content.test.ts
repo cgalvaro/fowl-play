@@ -59,17 +59,17 @@ describe('share text (spec §4.5)', () => {
     // the farmer's-record rule (fences <= best) would add ✨. The rule wins (next test); the
     // literal example text is reproduced with a farmer's best of 5.
     expect(shareText({ puzzle: puzzle({ best: 5 }), state: fake(5, 1, 'cooped'), calledRight: true })).toBe(
-      'Fowl Play #28 · Dottie\n🥚 Golden · 6 fences (par 8) 🪶\n🟫🟫🟫🟫🟫🟨🐔🪺\ncgalvaro.github.io/Fowl_Play',
+      'Fowl Play #28 · Dottie\n🥚 Golden · 6 fences (par 8) 🪶\n🟫🟫🟫🟫🟫🟨🐔🪺\ncgalvaro.github.io/fowl-play',
     );
   });
   it("farmer's record sparkle, brown/white/cracked, no feather", () => {
     expect(shareText({ puzzle: puzzle(), state: fake(6, 0, 'cooped'), calledRight: false })).toBe(
-      'Fowl Play #28 · Dottie\n🥚 Golden ✨ · 6 fences (par 8)\n🟫🟫🟫🟫🟫🟫🐔🪺\ncgalvaro.github.io/Fowl_Play',
+      'Fowl Play #28 · Dottie\n🥚 Golden ✨ · 6 fences (par 8)\n🟫🟫🟫🟫🟫🟫🐔🪺\ncgalvaro.github.io/fowl-play',
     );
     expect(shareText({ puzzle: puzzle(), state: fake(8, 0, 'cooped'), calledRight: false })).toContain('🥚 Brown · 8 fences (par 8)');
     expect(shareText({ puzzle: puzzle(), state: fake(7, 2, 'cooped'), calledRight: false })).toContain('🥚 White · 9 fences');
     const lost = shareText({ puzzle: puzzle(), state: fake(4, 3, 'escaped'), calledRight: true });
-    expect(lost).toBe('Fowl Play #28 · Dottie\n🥚 Cracked · 7 fences (par 8) 🪶\n🟫🟫🟫🟫🟨🟨🟨🐔💨\ncgalvaro.github.io/Fowl_Play');
+    expect(lost).toBe('Fowl Play #28 · Dottie\n🥚 Cracked · 7 fences (par 8) 🪶\n🟫🟫🟫🟫🟨🟨🟨🐔💨\ncgalvaro.github.io/fowl-play');
   });
   it('duel header', () => {
     const p = puzzle({ kind: 'duel', no: undefined, key: 'duel:x' });
