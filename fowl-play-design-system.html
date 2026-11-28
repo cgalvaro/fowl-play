@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fowl Play · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@500&display=swap">
+<style>
+/* VOICE: cheeky, warm, farmyard slapstick. A chicken is loose and you are the farmer.
+   IDEA: a picture-book farm diorama at golden hour: hex patches of grass, wooden fences, a red barn.
+   PICTURE: the board as a meadow seen from above, with a hand-drawn chicken mid-hop and fences you have placed.
+   COLOUR and TYPE: meadow green, barn red, straw yellow on cream sky; Fredoka for chunky display, Nunito for body, DM Mono for counts.
+   LAYOUT: a full-bleed farm scene hero with the board, the runaways as a cast, then the system and desktop screens. */
+:root{color-scheme:light dark;
+ --sky:light-dark(#FFF3D9,#18203A);--sky2:light-dark(#FFE6B3,#222C4D);--cream:light-dark(#FFFAEE,#1E2540);--card:light-dark(#FFFFFF,#262E4C);
+ --ink:light-dark(#2E2418,#FFF3DF);--ink2:light-dark(#6B5A45,#C9BFAE);--line:light-dark(#EBDDC2,#38416A);
+ --grass:#86C266;--grass2:#79B85A;--grass3:#6CAA4F;--meadow:#A9D884;--dirt:#C79A62;
+ --barn:#D9472B;--barn2:#B5361F;--straw:#F4C24D;--straw2:#E2A92B;--wood:#9A6236;--wood2:#7A4A27;--beak:#F39A1E;--egg:#FFF8EA;
+ --display:Fredoka,"Nunito",system-ui,sans-serif;--sans:Nunito,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+ --shadow:0 2px 0 light-dark(#E9D8B6,#151a30),0 14px 30px -18px rgba(70,40,10,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;color:var(--ink)}
+h2{font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.01em}
+h3{font-weight:600;font-size:21px;line-height:1.2}
+p{margin:0}.mono{font-family:var(--mono);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(22px,4vw)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:40px}
+.head p{color:var(--ink2);font-size:17px;max-width:50ch}
+
+/* nav */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px var(--display);color:var(--ink);text-decoration:none}
+.logo svg{width:40px;height:40px}
+.nav{display:flex;gap:24px;font-weight:700;font-size:15px}.nav a{color:var(--ink2);text-decoration:none}
+
+/* buttons */
+.btn{appearance:none;border:0;font:700 16px var(--display);letter-spacing:.01em;padding:0 22px;min-height:50px;border-radius:16px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:#fff;background:var(--barn);box-shadow:0 5px 0 var(--barn2);text-decoration:none;transform:translateY(0);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--barn2)}
+.btn.straw{background:var(--straw);color:#4a3210;box-shadow:0 5px 0 var(--straw2)}
+.btn.wood{background:var(--wood);box-shadow:0 5px 0 var(--wood2)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn.sm{min-height:40px;font-size:14px;padding:0 16px;border-radius:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--sans);padding:6px 12px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.chip.red{background:var(--barn);border-color:var(--barn);color:#fff}
+.chip.straw{background:var(--straw);border-color:var(--straw);color:#4a3210}
+.chip.green{background:var(--grass3);border-color:var(--grass3);color:#fff}
+
+/* hero scene */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky2),var(--sky) 55%);border-bottom:2px solid var(--line)}
+.scene{position:absolute;inset:0;pointer-events:none}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-block:56px 64px}
+.hero h1{font-weight:700;font-size:clamp(56px,8.5vw,116px);line-height:.88;letter-spacing:-.02em}
+.hero h1 span{color:var(--barn);display:block}
+.hero .tag{font:600 clamp(19px,2vw,24px)/1.3 var(--display);color:var(--ink2);margin-top:18px;max-width:22ch}
+.today{margin-top:26px;background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow);display:grid;gap:12px;max-width:430px;border:2px solid var(--line)}
+.today .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.today b{font:700 18px var(--display)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat div{background:var(--cream);border-radius:14px;padding:8px 10px;text-align:center}
+.stat strong{display:block;font:700 26px/1.1 var(--display)}.stat span{font-size:12.5px;color:var(--ink2);font-weight:700}
+.field{position:relative;filter:drop-shadow(0 26px 26px rgba(60,40,10,.25))}
+.field svg{display:block;width:100%;height:auto}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.hen{background:var(--card);border-radius:24px;padding:18px 18px 20px;box-shadow:var(--shadow);border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.hen .port{border-radius:18px;background:radial-gradient(circle at 50% 70%,var(--meadow),var(--grass2) 70%);aspect-ratio:1/0.9;display:grid;place-items:center;overflow:hidden}
+.hen .port svg{width:78%;height:auto}
+.hen .day{font:700 12.5px var(--sans);color:var(--ink2)}
+.hen p{font-size:14.5px;color:var(--ink2)}
+.hen.boss{background:var(--ink);border-color:var(--ink)}.hen.boss h3,.hen.boss p,.hen.boss .day{color:var(--cream)}
+.hen.boss .port{background:radial-gradient(circle at 50% 70%,#f6c24d,#d9472b 75%)}
+
+/* system */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.card .cap{font-size:14px;color:var(--ink2)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw i{display:block;height:64px;border-radius:16px;border:2px solid rgba(0,0,0,.06)}
+.sw div{font:700 13.5px var(--sans);margin-top:6px}.sw span{display:block;font:500 11.5px var(--mono);color:var(--ink2)}
+.spec{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;align-items:baseline;border-top:2px dashed var(--line);padding-top:10px}
+.spec small{font:500 12px var(--mono);color:var(--ink2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tiles figure{margin:0;text-align:center}.tiles svg{width:100%;height:auto;max-width:110px}
+.tiles figcaption{font:700 13px var(--sans);color:var(--ink2)}
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.states figure{margin:0;background:var(--cream);border-radius:18px;padding:12px;text-align:center}
+.states svg{width:100%;height:auto;max-height:110px}
+.states figcaption{font:700 13px var(--sans);color:var(--ink2);margin-top:4px}
+.eggs{display:flex;gap:14px;align-items:flex-end}
+.eggs figure{margin:0;text-align:center}.eggs svg{width:54px;height:auto}.eggs figcaption{font:700 12.5px var(--sans);color:var(--ink2)}
+.toast{display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--cream);border-radius:18px;padding:12px 16px;font-weight:700}
+.toast svg{width:40px;flex:none}
+.share{background:var(--egg);color:#2E2418;border:2px dashed #E2CFA6;border-radius:20px;padding:18px 20px;font:500 14px/1.75 var(--mono)}
+
+/* screens */
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.win{border-radius:18px;overflow:hidden;background:var(--card);border:2px solid var(--line);box-shadow:0 30px 60px -36px rgba(60,40,10,.5)}
+.chrome{height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;background:var(--sky2);border-bottom:2px solid var(--line)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#e7cfa3}
+.chrome .url{margin:0 auto;font:500 12px var(--mono);color:var(--ink2);background:var(--cream);padding:3px 14px;border-radius:8px}
+.app{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:330px;background:linear-gradient(180deg,var(--sky2),var(--sky))}
+.app .l{padding:22px;display:flex;flex-direction:column;gap:12px}
+.app .l .t{font:700 clamp(22px,2.4vw,32px)/1.02 var(--display)}
+.app .l p{font-size:14px;color:var(--ink2)}
+.app .r{display:grid;place-items:center;padding:14px}
+.app .r svg{width:100%;height:auto}
+.app.won{background:linear-gradient(180deg,#FFE08A,#FFF3D9)}.app.won .l .t,.app.won .l p{color:#2E2418}
+.app.lost{background:linear-gradient(180deg,#B9D7F0,#E9F2F8)}.app.lost .l .t,.app.lost .l p{color:#22324a}
+.cap-l{font-size:14px;color:var(--ink2);margin-top:12px}
+
+footer{background:var(--grass3);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:26px;font-weight:700}
+
+@media(max-width:1000px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.c3,.c4,.c5,.c7,.c8{grid-column:span 6}.screens{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap,.head{grid-template-columns:minmax(0,1fr)}.nav{display:none}.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.app{grid-template-columns:minmax(0,1fr)}.sws,.tiles,.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.cloud{animation:drift 60s linear infinite}@keyframes drift{to{transform:translateX(120px)}}
+@media(prefers-reduced-motion:reduce){.bob,.cloud{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="-24 -26 48 48" id="logoHen"></svg>Fowl Play</a>
+  <nav class="nav"><a href="#cast">The runaways</a><a href="#system">System</a><a href="#screens">Screens</a></nav>
+  <a class="btn sm" href="#screens">Coop No. 37</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="scene" id="scene"></div>
+  <div class="wrap">
+    <div>
+      <h1>Fowl <span>Play</span></h1>
+      <p class="tag">A chicken is loose. Fence it in before it flies the coop.</p>
+      <div class="today">
+        <div class="row"><b>Coop No. 37</b><span class="chip red">Saturday</span></div>
+        <div class="row" style="justify-content:flex-start;gap:10px"><span style="font-weight:700">Today's runaway:</span><span class="chip straw">Dottie, the Daydreamer</span></div>
+        <div class="stat"><div><strong>6</strong><span>fences</span></div><div><strong>8</strong><span>par</span></div><div><strong>12</strong><span>day streak</span></div></div>
+        <div class="row"><a class="btn" href="#screens">Catch her</a><a class="btn ghost" href="#cast">Meet the flock</a></div>
+      </div>
+    </div>
+    <div class="field" id="heroBoard" aria-label="The meadow board: hexagonal grass tiles, wooden fences and a chicken mid-hop"></div>
+  </div>
+</section>
+
+<section class="band" id="cast"><div class="wrap">
+  <div class="head"><h2>Every day, a different runaway.</h2><p>Each chicken flees by its own secret rule. Watch the first few hops, work out how it thinks, then fence it in. The rule is revealed when the day is over.</p></div>
+  <div class="cast" id="castGrid"></div>
+</div></section>
+
+<section class="band" id="system" style="background:var(--sky);border-block:2px solid var(--line)"><div class="wrap">
+  <div class="head"><h2>The farmyard kit.</h2><p>Picture-book warm, chunky and tactile. Everything looks like it could be picked up: buttons press down, fences have grain, the chicken never stops fidgeting.</p></div>
+  <div class="grid">
+    <div class="card c7"><h3>Colour</h3><div class="sws" id="sws"></div><p class="cap">Night mode turns the farm to moonlight: indigo sky, the same barn red and straw.</p></div>
+    <div class="card c5"><h3>Type</h3>
+      <div class="spec"><small>Display 116</small><span style="font:700 48px/1 var(--display)">Cooped!</span></div>
+      <div class="spec"><small>Title 32</small><span style="font:700 24px/1.1 var(--display)">She flew the coop.</span></div>
+      <div class="spec"><small>Body 16</small><span>Watch the first hops, then fence her in.</span></div>
+      <div class="spec"><small>Counts 13</small><span class="mono">No. 37 · 6 / par 8</span></div>
+      <p class="cap">Fredoka 600 to 700, Nunito, DM Mono.</p></div>
+
+    <div class="card c6"><h3>Board tiles</h3><div class="tiles" id="tiles"></div><p class="cap">Hex grid, 11 by 11. The outer ring is open meadow: reach it and she's gone.</p></div>
+    <div class="card c6"><h3>Chicken states</h3><div class="states" id="states"></div><p class="cap">She's never still: idle bob, a squash-and-stretch hop, a nest when cooped, a flap when free.</p></div>
+
+    <div class="card c5"><h3>Buttons and chips</h3>
+      <div class="row"><button class="btn">Catch her</button><button class="btn straw">Share</button><button class="btn wood">Undo</button></div>
+      <div class="row"><span class="chip red">Saturday</span><span class="chip straw">Daydreamer</span><span class="chip green">Under par</span><span class="chip">6 fences</span></div>
+      <p class="cap">Buttons sit on a 5px base and press down. Radius 16.</p></div>
+    <div class="card c4"><h3>Egg rating</h3><div class="eggs" id="eggs"></div><p class="cap">Your result is an egg, not a number.</p></div>
+    <div class="card c3"><h3>Notice</h3><div class="toast"><svg viewBox="-24 -26 48 48" id="toastHen"></svg><span>Dottie zigzags left when she can't decide.</span></div><p class="cap">The rule, revealed at day's end.</p></div>
+
+    <div class="card c12"><h3>Share card</h3>
+      <div class="row" style="align-items:stretch">
+        <div class="share" style="flex:1 1 280px">Fowl Play #37 · Dottie<br>🥚 Cooped in 6 fences (par 8)<br>🟫🟫🟫🟫🟫🟫🐔<br>fowlplay.game</div>
+        <p class="cap" style="flex:1 1 280px;align-self:center">The text share shows the fences used and the egg won, never the board. One brown square per fence, the chicken at the end.</p>
+      </div></div>
+  </div>
+</div></section>
+
+<section class="band" id="screens"><div class="wrap">
+  <div class="head"><h2>On the desktop.</h2><p>Played in the browser with a mouse. Click a patch of grass to drop a fence; the chicken answers with a hop. Z to undo, R to restart.</p></div>
+  <div class="screens">
+    <div><div class="win"><div class="chrome"><i></i><i></i><i></i><span class="url">fowlplay.game</span></div>
+      <div class="app"><div class="l"><span class="chip red" style="align-self:flex-start">Coop No. 37</span><p class="t">Dottie is loose.</p><p>She has a secret rule. Watch her first hops.</p><div style="flex:1"></div><a class="btn sm" href="#screens">Catch her</a></div><div class="r" id="s1"></div></div></div><p class="cap-l">Today</p></div>
+    <div><div class="win"><div class="chrome"><i></i><i></i><i></i><span class="url">fowlplay.game/37</span></div>
+      <div class="app"><div class="l"><div class="stat"><div><strong>4</strong><span>fences</span></div><div><strong>8</strong><span>par</span></div><div><strong>2</strong><span>undos</span></div></div><p>She went left twice. Again?</p><div style="flex:1"></div><div class="row"><span class="btn wood sm">Undo · Z</span></div></div><div class="r" id="s2"></div></div></div><p class="cap-l">In play</p></div>
+    <div><div class="win"><div class="chrome"><i></i><i></i><i></i><span class="url">fowlplay.game/37</span></div>
+      <div class="app won"><div class="l"><p class="t">Cooped! 🥚</p><p>6 fences, two under par. A golden egg.</p><p style="font-weight:700">Her rule: when in doubt, she turns left.</p><div style="flex:1"></div><div class="row"><span class="btn straw sm">Share</span><span class="btn ghost sm">Duel a friend</span></div></div><div class="r" id="s3"></div></div></div><p class="cap-l">Cooped</p></div>
+    <div><div class="win"><div class="chrome"><i></i><i></i><i></i><span class="url">fowlplay.game/37</span></div>
+      <div class="app lost"><div class="l"><p class="t">She flew the coop.</p><p>Nine fences and she still got out. Tomorrow's chicken is sneakier.</p><div style="flex:1"></div><div class="row"><span class="btn sm">Try the archive</span></div></div><div class="r" id="s4"></div></div></div><p class="cap-l">Flew the coop</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Fowl Play · design system v0.1</span><span>Sample content · desktop first</span></div></footer>
+
+<script>
+{
+/* ---------- chicken ---------- */
+const C={ink:'#2E2418',white:'#FFFDF6',red:'#D9472B',beak:'#F39A1E',shade:'#EADFCB'};
+function hen(o={}){
+  const acc=o.acc||'',pose=o.pose||'idle',flip=o.flip?'scale(-1,1)':'';
+  const rooster=acc==='rooster';
+  const body=pose==='flap'?'':`<path d="M-4 8 L-5 16 M-5 16 l-3 1 M-5 16 l2 1.5 M4 8 L5 16 M5 16 l-2 1.5 M5 16 l3 1" stroke="${C.beak}" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+  const tail=rooster?`<path d="M-11 -1 C-22 -16 -26 -4 -22 4 C-26 -8 -30 2 -24 9 C-20 6 -16 6 -12 6Z" fill="#2E5E3A" stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-12 0 C-20 -10 -22 -2 -19 3" fill="none" stroke="#C9762A" stroke-width="3"/>`
+    :`<path d="M-11 -2 L-19 -10 L-17 -2 L-22 -5 L-15 6 Z" fill="${C.white}" stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const wing=pose==='flap'?`<path d="M-4 0 C-12 -18 4 -22 8 -6 C4 -10 0 -8 -4 0Z" fill="${C.white}" stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round"/>`
+    :`<path d="M-7 1 C-2 9 7 8 9 1 C4 4 -2 4 -7 1Z" fill="${C.shade}" stroke="${C.ink}" stroke-width="1.4" stroke-linejoin="round"/>`;
+  const comb=rooster?`<path d="M2 -17 q0 -7 4 -4 q1 -7 5 -2 q3 -5 5 1 q2 3 -2 5 Z" fill="${C.red}" stroke="${C.ink}" stroke-width="1.3"/>`
+    :`<path d="M3 -15.5 q0 -5 3.5 -3 q1.5 -5 4.5 -1 q3 -2 3 2.5 Z" fill="${C.red}" stroke="${C.ink}" stroke-width="1.3"/>`;
+  let a='';
+  if(acc==='shades')a=`<path d="M6 -12.5 h9 M6 -12.5 q0 3.5 3 3.5 q3 0 3 -3.5 M13 -12.5 q0 3 2.5 3 q2.5 0 2.5 -3" fill="#2E2418" stroke="#2E2418" stroke-width="1.6" stroke-linejoin="round"/>`;
+  if(acc==='sweat')a=`<path d="M17 -19 q3 4 0 6 q-3 -2 0 -6Z" fill="#8CC8F0" stroke="${C.ink}" stroke-width="1"/>`;
+  if(acc==='cloud')a=`<g transform="translate(0 -6)"><circle cx="20" cy="-22" r="4" fill="#fff" stroke="${C.ink}" stroke-width="1.2"/><circle cx="25" cy="-25" r="5" fill="#fff" stroke="${C.ink}" stroke-width="1.2"/><circle cx="30" cy="-21" r="3.6" fill="#fff" stroke="${C.ink}" stroke-width="1.2"/><circle cx="15" cy="-15" r="1.4" fill="#fff" stroke="${C.ink}" stroke-width="1"/></g>`;
+  if(acc==='band')a=`<path d="M1.5 -11.5 q8 -5 14 -1" stroke="${C.red}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1.5 -11 l-5 -1 m5 1 l-4 3" stroke="${C.red}" stroke-width="2" stroke-linecap="round"/>`;
+  const eye=pose==='nest'?`<path d="M8 -11 q1.5 1.5 3 0" stroke="${C.ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:`<circle cx="9.8" cy="-11" r="1.5" fill="${C.ink}"/><circle cx="10.3" cy="-11.6" r=".5" fill="#fff"/>`;
+  const nest=pose==='nest'?`<ellipse cx="0" cy="11" rx="19" ry="6.5" fill="#E2A92B" stroke="${C.ink}" stroke-width="1.5"/><path d="M-17 9 l6 3 m2 -4 l5 4 m3 -4 l4 4 m4 -4 l5 3" stroke="#9A6236" stroke-width="1.2"/>`:'';
+  const shadow=pose==='flap'?'':`<ellipse cx="0" cy="17" rx="13" ry="3" fill="#000" opacity=".16"/>`;
+  return `<g transform="${flip}">${shadow}${pose==='nest'?'':body}${tail}
+   <path d="M-13 2 C-13 -8 -4 -11 4 -9 C3 -14 4 -20 9.5 -20 C15 -20 16.5 -15 15 -10 C19 -6 15 10 2 10 C-8 10 -13 8 -13 2Z" fill="${C.white}" stroke="${C.ink}" stroke-width="1.7" stroke-linejoin="round"/>
+   ${wing}${comb}<path d="M15 -12 L21 -9.5 L15 -8 Z" fill="${C.beak}" stroke="${C.ink}" stroke-width="1.1" stroke-linejoin="round"/>
+   <path d="M15.5 -7.5 q2.5 4 -1 4.5 q-1.5 -2 1 -4.5Z" fill="${C.red}" stroke="${C.ink}" stroke-width="1"/>${eye}${a}</g>${nest?'':''}`.replace('<g transform','<g transform')+'' ;
+}
+const henSVG=(o,vb='-26 -30 52 52')=>`<svg viewBox="${vb}" aria-hidden="true">${o.pose==='nest'?`<ellipse cx="0" cy="12" rx="20" ry="6.5" fill="#E2A92B" stroke="#2E2418" stroke-width="1.5"/>`:''}${hen(o)}${o.pose==='nest'?`<path d="M-19 11 q19 9 38 0" fill="#E2A92B" stroke="#2E2418" stroke-width="1.5"/><path d="M-14 13 l5 2 m3 -2 l4 3 m4 -3 l4 2 m3 -2 l4 2" stroke="#9A6236" stroke-width="1.2"/>`:''}</svg>`;
+
+/* ---------- board ---------- */
+const R=20,W=Math.sqrt(3)*R;
+const center=(c,r)=>[c*W+(r%2?W/2:0)+W/2+6,r*1.5*R+R+6];
+const hexPts=(x,y,s=R-1.2)=>Array.from({length:6},(_,i)=>{const a=Math.PI/180*(60*i-30);return `${(x+s*Math.cos(a)).toFixed(1)},${(y+s*Math.sin(a)).toFixed(1)}`}).join(' ');
+const fence=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="9" rx="13" ry="3.5" fill="#000" opacity=".18"/><rect x="-12" y="-6" width="24" height="4" rx="1.5" fill="#B57A47" stroke="#5C3618" stroke-width="1.2"/><rect x="-12" y="1" width="24" height="4" rx="1.5" fill="#B57A47" stroke="#5C3618" stroke-width="1.2"/><rect x="-10" y="-11" width="5" height="20" rx="1.5" fill="#9A6236" stroke="#5C3618" stroke-width="1.2"/><rect x="5" y="-11" width="5" height="20" rx="1.5" fill="#9A6236" stroke="#5C3618" stroke-width="1.2"/><path d="M-10 -11 l2.5 -3 l2.5 3 M5 -11 l2.5 -3 l2.5 3" fill="#9A6236" stroke="#5C3618" stroke-width="1.2" stroke-linejoin="round"/></g>`;
+const bale=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="9" rx="13" ry="3.5" fill="#000" opacity=".18"/><rect x="-12" y="-8" width="24" height="16" rx="5" fill="#F4C24D" stroke="#8A5A1E" stroke-width="1.3"/><path d="M-8 -8 v16 M8 -8 v16" stroke="#C9762A" stroke-width="2"/><path d="M-10 -3 h4 M-3 2 h5 M3 -4 h4 M-9 4 h3" stroke="#C99A2B" stroke-width="1.1" stroke-linecap="round"/></g>`;
+const tuft=(x,y)=>`<path d="M${x-4} ${y+4} q1 -5 2 -1 q1 -6 2 0 q1 -4 2 1" fill="none" stroke="#5E9B45" stroke-width="1.3" stroke-linecap="round"/>`;
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})"><circle r="2.2" cx="-2" fill="${c}"/><circle r="2.2" cx="2" fill="${c}"/><circle r="2.2" cy="-2" fill="${c}"/><circle r="2.2" cy="2" fill="${c}"/><circle r="1.4" fill="#F4C24D"/></g>`;
+function board(o){
+  const N=o.n||9,F=new Set((o.fences||[]).map(String)),B=new Set((o.bales||[]).map(String));
+  let tiles='',items='',deco='';
+  const rnd=(i)=>((Math.sin(i*99.13)*43758.5)%1+1)%1;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const [x,y]=center(c,r),edge=r==0||c==0||r==N-1||c==N-1,k=r*N+c;
+    const fill=edge?'#A9D884':['#86C266','#7DBB5E','#8FC86F'][(c+2*r)%3];
+    tiles+=`<polygon points="${hexPts(x,y)}" fill="${fill}" stroke="#5E9B45" stroke-width="1.4"/>`;
+    if(rnd(k)>.7&&!F.has(`${c},${r}`)&&!B.has(`${c},${r}`))deco+=edge&&rnd(k+3)>.5?flower(x+(rnd(k+1)-.5)*14,y+(rnd(k+2)-.5)*12,['#fff','#F7A1B5','#FFD76A'][k%3]):tuft(x+(rnd(k+1)-.5)*10,y+(rnd(k+2)-.5)*8);
+    if(o.ghost&&o.ghost.join()==[c,r].join())items+=`<g opacity=".45">${fence(x,y)}</g><polygon points="${hexPts(x,y)}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+  }
+  // stable draw order by row
+  const all=[...(o.bales||[]).map(p=>['b',...p]),...(o.fences||[]).map(p=>['f',...p])];
+  if(o.hen)all.push(['h',...o.hen]);
+  all.sort((a,b)=>a[2]-b[2]);
+  for(const [t,c,r] of all){const [x,y]=center(c,r);
+    if(t=='b')items+=bale(x,y);if(t=='f')items+=fence(x,y);
+    if(t=='h'){const p=o.pose||'idle',dy=p==='hop'?-12:p==='flap'?-26:0,dx=p==='flap'?18:0;
+      if(o.trail)items+=o.trail.map(([tc,tr],i)=>{const [tx,ty]=center(tc,tr);return `<g transform="translate(${tx} ${ty+6})" opacity="${.25+.15*i}"><path d="M-3 0 l3 -5 l3 5 M0 -5 v5" stroke="#8A5A1E" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`}).join('');
+      if(p==='nest')items+=`<g transform="translate(${x} ${y-6}) scale(1.25)"><ellipse cx="0" cy="12" rx="20" ry="6.5" fill="#E2A92B" stroke="#2E2418" stroke-width="1.5"/>${hen({pose:'nest',acc:o.acc})}<path d="M-19 11 q19 9 38 0" fill="#E2A92B" stroke="#2E2418" stroke-width="1.5"/><ellipse cx="24" cy="12" rx="5" ry="6.5" fill="#FFD24D" stroke="#2E2418" stroke-width="1.4"/></g>`;
+      else items+=`<g transform="translate(${x+dx} ${y-8+dy}) scale(1.35)">${p==='hop'?`<ellipse cx="0" cy="${23-dy*0}" rx="10" ry="2.5" fill="#000" opacity=".12" transform="translate(0 ${-dy*0})"/>`:''}<g class="bob">${hen({pose:p,acc:o.acc,flip:o.flip})}</g></g>`;
+      if(p==='flap')items+=[[-10,10,20],[-18,-2,-30],[6,16,50]].map(([fx,fy,rot])=>`<path transform="translate(${x+fx} ${y+fy}) rotate(${rot})" d="M0 0 q4 -6 8 0 q-4 3 -8 0Z" fill="#fff" stroke="#2E2418" stroke-width="1"/>`).join('');
+    }}
+  const [w,h]=[N*W+W/2+12,(N-1)*1.5*R+2*R+12];
+  return `<svg viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-hidden="true">${tiles}${deco}${items}</svg>`;
+}
+
+/* ---------- scene ---------- */
+document.getElementById('scene').innerHTML=`<svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
+ <circle cx="1240" cy="130" r="64" fill="#FFD76A" opacity=".9"/><circle cx="1240" cy="130" r="96" fill="#FFD76A" opacity=".18"/>
+ <g class="cloud" opacity=".95"><g fill="#fff"><ellipse cx="220" cy="120" rx="70" ry="22"/><ellipse cx="260" cy="104" rx="44" ry="26"/><ellipse cx="196" cy="108" rx="32" ry="20"/></g>
+ <g fill="#fff"><ellipse cx="820" cy="80" rx="56" ry="16"/><ellipse cx="850" cy="68" rx="34" ry="20"/></g></g>
+ <path d="M0 560 C220 470 420 520 640 500 C900 470 1100 420 1440 470 V760 H0Z" fill="#A9D884" opacity=".75"/>
+ <path d="M0 640 C260 580 520 620 760 600 C1040 575 1240 560 1440 590 V760 H0Z" fill="#86C266"/>
+ <g transform="translate(60 452)"><path d="M0 70 L0 20 L45 -14 L90 20 L90 70Z" fill="#D9472B" stroke="#7a2412" stroke-width="3"/><path d="M-8 24 L45 -22 L98 24" fill="none" stroke="#5a3a2a" stroke-width="10" stroke-linejoin="round"/><rect x="28" y="30" width="34" height="40" fill="#B5361F" stroke="#fff" stroke-width="3"/><path d="M28 30 L62 70 M62 30 L28 70" stroke="#fff" stroke-width="3"/><rect x="36" y="4" width="18" height="14" fill="#fff" stroke="#7a2412" stroke-width="2"/></g>
+ <g stroke="#9A6236" stroke-width="5" stroke-linecap="round">${Array.from({length:12},(_,i)=>`<path d="M${180+i*34} 548 v28"/>`).join('')}<path d="M176 556 H560 M176 568 H560"/></g>
+</svg>`;
+
+/* ---------- populate ---------- */
+const $=id=>document.getElementById(id);
+$('logoHen').innerHTML=hen({});$('toastHen').innerHTML=hen({acc:'cloud'});
+$('heroBoard').innerHTML=board({n:11,bales:[[2,1],[7,2],[1,5],[9,6],[4,9],[8,9],[6,3]],fences:[[4,4],[3,5],[4,6],[6,6],[7,4],[6,7]],hen:[5,5],pose:'hop',acc:'cloud',trail:[[6,4],[5,4]],ghost:[5,6]});
+const cast=[['Clucky','The Coward','Mon','sweat','Runs from the last fence you placed.'],['Dottie','The Daydreamer','Tue · Sat','cloud','Never quite goes where you expect.'],['Pip','The Sprinter','Wed','band','Some turns, two hops instead of one.'],['Henrietta','The Show-off','Thu · Fri','shades','Has a favourite side of the field.'],['Big Earl','The Rooster','Sunday boss','rooster','Thinks two hops ahead. Good luck.']];
+$('castGrid').innerHTML=cast.map(([n,t,d,a,p],i)=>`<article class="hen${i==4?' boss':''}"><div class="port">${henSVG({acc:a})}</div><span class="day">${d}</span><h3>${n}, ${t.toLowerCase()}</h3><p>${p}</p></article>`).join('');
+$('sws').innerHTML=[['Meadow','#86C266'],['Open field','#A9D884'],['Barn red','#D9472B'],['Straw','#F4C24D'],['Fence wood','#9A6236'],['Beak','#F39A1E'],['Sky','#FFF3D9'],['Soil ink','#2E2418']].map(([n,c])=>`<div class="sw"><i style="background:${c}"></i><div>${n}<span>${c}</span></div></div>`).join('');
+const tileSVG=inner=>`<svg viewBox="-24 -26 48 50">${inner}</svg>`;
+$('tiles').innerHTML=[['Grass',`<polygon points="${hexPts(0,0,22)}" fill="#86C266" stroke="#5E9B45" stroke-width="1.6"/>${tuft(-4,2)}`],['Open field',`<polygon points="${hexPts(0,0,22)}" fill="#A9D884" stroke="#5E9B45" stroke-width="1.6"/>${flower(4,4,'#F7A1B5')}`],['Your fence',`<polygon points="${hexPts(0,0,22)}" fill="#86C266" stroke="#5E9B45" stroke-width="1.6"/>${fence(0,0)}`],['Hay bale',`<polygon points="${hexPts(0,0,22)}" fill="#86C266" stroke="#5E9B45" stroke-width="1.6"/>${bale(0,0)}`]].map(([n,s])=>`<figure>${tileSVG(s)}<figcaption>${n}</figcaption></figure>`).join('');
+$('states').innerHTML=[['Idle',{}],['Hop',{pose:'hop'}],['Cooped',{pose:'nest'}],['Flying off',{pose:'flap'}]].map(([n,o])=>`<figure>${henSVG(o,'-30 -34 60 56')}<figcaption>${n}</figcaption></figure>`).join('');
+const egg=(f,s,crack)=>`<svg viewBox="-14 -18 28 34"><ellipse cx="0" cy="14" rx="10" ry="2.5" fill="#000" opacity=".15"/><path d="M0 -15 C9 -15 12 0 11 5 C10 12 5 14 0 14 C-5 14 -10 12 -11 5 C-12 0 -9 -15 0 -15Z" fill="${f}" stroke="${s}" stroke-width="1.6"/>${crack?`<path d="M-11 1 l5 -3 l3 4 l4 -4 l4 3 l5 -2" fill="none" stroke="${s}" stroke-width="1.4" stroke-linejoin="round"/>`:''}<ellipse cx="-4" cy="-6" rx="2.2" ry="4" fill="#fff" opacity=".6"/></svg>`;
+$('eggs').innerHTML=[['Golden','under par',egg('#FFD24D','#8A5A1E')],['Brown','par',egg('#E9B98A','#8A5A1E')],['White','over par',egg('#FFF8EA','#8A7A5E')],['Cracked','she escaped',egg('#FFF8EA','#8A7A5E',1)]].map(([n,s,e])=>`<figure>${e}<figcaption>${n}<br><span style="font-weight:600">${s}</span></figcaption></figure>`).join('');
+$('s1').innerHTML=board({n:11,bales:[[2,1],[7,2],[1,5],[9,6],[4,9],[8,9],[6,3]],hen:[5,5],acc:'cloud'});
+$('s2').innerHTML=board({n:11,bales:[[2,1],[7,2],[1,5],[9,6],[4,9],[8,9],[6,3]],fences:[[3,4],[3,5],[4,6],[4,3]],hen:[4,4],pose:'hop',acc:'cloud',trail:[[5,5]],ghost:[3,3]});
+$('s3').innerHTML=board({n:11,bales:[[2,1],[7,2],[1,5],[9,6],[4,9],[8,9],[6,3]],fences:[[4,3],[4,2],[3,2],[2,3],[3,4],[4,4]],hen:[3,3],pose:'nest',acc:'cloud'});
+$('s4').innerHTML=board({n:11,bales:[[2,1],[7,2],[1,5],[9,6],[4,9],[8,9],[6,3]],fences:[[3,4],[3,5],[4,6],[4,3],[5,3],[2,2],[6,5],[7,5],[5,7]],hen:[0,3],pose:'flap',acc:'cloud'});
+}
+</script>
+</body>
+</html>
